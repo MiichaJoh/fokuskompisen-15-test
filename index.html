@@ -566,6 +566,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <details class="menuGroup13"><summary>📅 Planera min vardag</summary>
 <button type="button" data-page="schedule">Mitt dagsschema</button>
 <button type="button" data-page="daily">Min dag</button>
+<button type="button" data-page="thoughts15">Tanketömning</button>
 <button type="button" data-page="week">Veckoplanering</button>
 <button type="button" data-page="routines">Mina rutiner</button>
 <button type="button" data-page="reminders">Mina påminnelser</button>
@@ -616,7 +617,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <section id="homePage" hidden><h2 id="hello">Hej!</h2><div id="pet15Card" aria-label="Djurkompisen">
  <div class="pet15Head"><span class="pet15Avatar" role="img" aria-label="Uggla">🦉</span><div><strong id="pet15Title">Din djurkompis 💜</strong><p id="pet15Message" aria-live="polite">Hej! Vi tar en sak i taget.</p></div></div>
  <button type="button" id="pet15Choose">🐾 Välj eller ändra djurkompis</button>
-  <button type="button" id="pet15Toggle" aria-expanded="false" aria-controls="pet15Actions">🐾 Vad kan du hjälpa mig med?</button>
+  <button type="button" id="pet15Toggle" aria-expanded="false" aria-controls="pet15Actions">🐾 Vad kan jag hjälpa dig med?</button>
  <div id="pet15Actions" class="pet15Actions" hidden>
  <button type="button" id="pet15Kickoff">🌱 Hjälp mig komma igång</button>
  <button type="button" id="pet15Pause">☕ Ta en paus</button>
@@ -633,7 +634,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <div class="pet15Controls"><button type="button" id="pet15Save">💜 Spara min djurkompis</button><button type="button" id="pet15Later">Jag väljer senare</button></div>
 <p id="pet15Status" role="status" aria-live="polite"></p>
 </section><p><button type="button" id="calm14Quick" class="calm14Quick">💜 Det är för mycket just nu</button></p><label for="name">Vad vill du bli kallad? (frivilligt)</label><input id="name" placeholder="Ditt namn"><p><strong>Hur mycket energi har du?</strong></p><div id="energy"><button data-energy="low">🪫 Låg</button><button data-energy="medium">🔋 Lagom</button><button data-energy="high">⚡ Hög</button></div><details id="mood12Panel" style="margin:16px 0;padding:14px;border:1px solid #bda9d8;border-radius:12px"><summary><strong>💜 Mitt mående – senaste 7 dagarna</strong></summary><p>Frivilligt. Du väljer själv om du vill spara dagens energi. Tidigare dagar kan raderas.</p><button type="button" id="mood12Save">Spara dagens energi</button><p id="mood12Notice" role="status" aria-live="polite"></p><div id="mood12History"></div></details><label for="feeling">Hur känns dagen? (frivilligt)</label><textarea id="feeling"></textarea><p class="panel" id="message">Du behöver inte göra allt idag.</p>
-<div id="personalHome">
+<button type="button" id="gentleDayHome" class="alt">💜 Idag orkar jag inte</button><div id="personalHome">
   <h2>🏠 Min personliga startsida</h2>
   <p>Här kan du se det som är viktigast för dig idag.</p>
   <div id="homeWidgets">
@@ -701,7 +702,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <p class="small">Rutinerna sparas med ditt konto och ingår i Fokuskompisens JSON-säkerhetskopia. Inga påminnelser skickas när appen är stängd.</p>
 </section>
 <section id="remindersPage"><h2>🔔 Mina påminnelser</h2><p class="small">Påminnelser visas när appen är öppen. Inga pushnotiser skickas när appen är stängd.</p><div id="reminders" aria-live="polite"></div></section>
-<section id="tasksPage"><h2>📝 Mina uppgifter</h2><div id="tasks"></div></section><section id="dailyPage"><h2>🌷 Min dag</h2><div id="daily"></div></section>
+<section id="thoughts15Page" hidden><h2>📝 Tanketömning</h2><p>Skriv ner det som snurrar i huvudet. Du behöver inte göra något åt det just nu.</p><p class="small">Tankarna sparas bara i denna webbläsare för ditt konto, utan kryptering. De ingår inte i säkerhetskopian. Om du gör en tanke till en uppgift synkroniseras uppgiften med ditt konto.</p><label for="thought15Input">Vad tänker du på?</label><textarea id="thought15Input" maxlength="1000" placeholder="Skriv en tanke eller idé…"></textarea><button type="button" id="thought15Add">Spara tanke</button><p id="thought15Status" role="status" aria-live="polite"></p><div id="thought15List"></div></section><section id="tasksPage"><h2>📝 Mina uppgifter</h2><div id="tasks"></div></section><section id="dailyPage"><h2>🌷 Min dag</h2><button type="button" id="gentleDayToggle" class="alt" aria-pressed="false">💜 Idag orkar jag inte</button><div id="gentleDayNote" class="panel" hidden role="status">Du får ta en sak i taget. Här visas bara uppgifter som du markerat som måste göras idag. Resten finns kvar. Du behöver inte göra allt.</div><div id="daily"></div></section>
   <section id="schedule"><h2>📅 Mitt dagsschema</h2><p class="small">Välj en symbol för varje aktivitet och bocka av det du gjort. Dina befintliga aktiviteter finns kvar.</p><button type="button" id="addScheduleActivity">➕ Lägg till aktivitet</button><div id="scheduleActivities" aria-live="polite"></div></section>
   <section id="weekPage"><h2>🗓️ Veckans överblick</h2><div class="week" id="week"></div></section>
 <section id="kickoffPage" hidden aria-labelledby="kickoffHeading">
@@ -837,6 +838,7 @@ const pages = {
   calm14: "calm14Page",
   schedule: "schedule",
   daily: "dailyPage",
+  thoughts15: "thoughts15Page",
   tasks: "tasksPage",
   addTask: "addTaskPage",
   week: "weekPage",
@@ -868,6 +870,7 @@ const pages = {
   function showPage(page) {
   if (!Object.hasOwn(pages,page)) page = "home";
   currentPage08 = page;
+  if(page === "thoughts15") renderThoughts15();
   if(page === "focus11") renderFocus11();
   if(page === "wins13") renderWins13();
   if(typeof visual09Sync==="function")visual09Sync();
@@ -1030,6 +1033,7 @@ const syncMessage = message => { const el = $("syncStatus"); if (el) el.textCont
 const safeState = value => value && typeof value === "object" && Array.isArray(value.tasks)
   ? {...EMPTY, ...value} : JSON.parse(JSON.stringify(EMPTY));
 function drawAccountState() {
+  if(currentPage08 === "thoughts15") renderThoughts15();
   $("name").value = state.name || "";
   $("feeling").value = state.feeling || "";
   greeting(); energy(); render(); renderRoutines09(); visual09Sync();
@@ -1328,6 +1332,38 @@ function renderProgress09(){
  const sorted=[...completed].sort((a,b)=>(b.completedOn09||"").localeCompare(a.completedOn09||""));
  for(const t of sorted){const p=document.createElement("p");p.className="panel";p.textContent="✓ "+t.name+(t.completedOn09?" · "+t.completedOn09:" · Avklarad tidigare (datum saknas)");itemsEl.append(p);}
 }
+
+function thoughtKey15(){return "fokuskompisen15-thoughts:"+activeUserId;}
+function readThoughts15(){const a=JSON.parse(localStorage.getItem(thoughtKey15())||"[]");if(!Array.isArray(a))throw Error("Invalid data");return a;}
+function thoughtStatus15(t){$("thought15Status").textContent=t;}
+function renderThoughts15(){
+ const list=$("thought15List");list.replaceChildren();
+ if(!activeUserId||!syncReady){thoughtStatus15("Vänta tills kontot har laddats.");return;}
+ const owner=activeUserId;
+ try{const items=readThoughts15();if(!items.length)list.textContent="Inga sparade tankar ännu.";
+ for(const item of items){const panel=document.createElement("div");panel.className="panel";
+ const p=document.createElement("p");p.textContent=item.text;p.style.whiteSpace="pre-wrap";p.style.overflowWrap="anywhere";
+ const add=document.createElement("button");add.type="button";add.textContent="Gör till uppgift";
+ add.onclick=()=>{if(owner!==activeUserId||!syncReady)return;if(!confirm("Göra tanken till en uppgift? Uppgiften synkroniseras med ditt konto."))return;
+ const id="thought15-"+item.id;if(state.tasks.some(t=>t.id===id)){thoughtStatus15("Uppgiften finns redan.");return;}
+ state.tasks.push({id,name:item.text,date:dateKey(),priority:"soon",repeat:"none",remind:"",done:false,stepsDone:[]});
+ if(!save()){state.tasks=state.tasks.filter(t=>t.id!==id);thoughtStatus15("Kunde inte spara uppgiften.");return;}render();thoughtStatus15("Uppgiften finns i Min dag. Tanken finns kvar.");};
+ const del=document.createElement("button");del.type="button";del.className="alt";del.textContent="Radera tanke";del.onclick=()=>{if(owner!==activeUserId||!syncReady)return;try{localStorage.setItem(thoughtKey15(),JSON.stringify(readThoughts15().filter(t=>t.id!==item.id)));renderThoughts15();thoughtStatus15("Tanken är raderad från denna enhet.");}catch(e){thoughtStatus15("Kunde inte radera tanken.");}};
+ panel.append(p,add,del);list.append(panel);}
+ }catch(e){thoughtStatus15("Kunde inte läsa sparade tankar.");}
+}
+$("thought15Add").onclick=()=>{if(!activeUserId||!syncReady){thoughtStatus15("Vänta tills kontot har laddats.");return;}const input=$("thought15Input"),text=input.value.trim();if(!text)return;try{const items=readThoughts15();items.unshift({id:String(Date.now())+Math.random(),text});localStorage.setItem(thoughtKey15(),JSON.stringify(items));input.value="";renderThoughts15();thoughtStatus15("Tanken är sparad på denna enhet.");}catch(e){thoughtStatus15("Kunde inte spara tanken.");}};
+
+let gentleDayActive = false;
+function setGentleDay(active){
+  gentleDayActive=active;
+  $("gentleDayToggle").setAttribute("aria-pressed",String(active));
+  $("gentleDayToggle").textContent=active?"Visa hela dagen igen":"💜 Idag orkar jag inte";
+  $("gentleDayNote").hidden=!active;
+  render();
+}
+$("gentleDayToggle").addEventListener("click",()=>setGentleDay(!gentleDayActive));
+$("gentleDayHome").addEventListener("click",()=>{setGentleDay(true);showPage("daily");$("gentleDayToggle").focus();});
 function render(){
     renderProgress09();
     updateHomeTasks();
@@ -1435,6 +1471,7 @@ updateHomeReminders();
   });
   $("daily").innerHTML="";
   Object.entries(priorities).forEach(([k,label])=>{
+    if(gentleDayActive && k!=="today")return;
     const items=state.tasks.filter(t=>!t.done&&t.priority===k&&(!t.date||dueOn(t,dateKey())||(t.repeat==="none"&&t.date<dateKey())));
     const div=document.createElement("div");div.className="panel";
     div.innerHTML="<strong>"+label+"</strong>"+(items.length?"<ul>"+items.map(t=>"<li>"+esc(t.name)+"</li>").join("")+"</ul>":"<p>Inget här just nu.</p>");
@@ -1969,7 +2006,8 @@ document.getElementById("signupButton").addEventListener("click", async () => {
 
   const { error } = await fokusSupabase.auth.signUp({
     email,
-    password
+    password,
+    options: { emailRedirectTo: "https://miichajoh.github.io/fokuskompisen-15-test/" }
   });
 
   message.textContent = error
@@ -2015,7 +2053,7 @@ document.getElementById("resetPasswordButton").addEventListener("click", async (
 
   try {
     const { error } = await fokusSupabase.auth.resetPasswordForEmail(email, {
-      redirectTo: "https://miichajoh.github.io/fokuskompisen-test/"
+      redirectTo: "https://miichajoh.github.io/fokuskompisen-15-test/"
     });
 
     message.textContent = error
@@ -2038,6 +2076,7 @@ let passwordRecoveryActive = false;
 let authReady = false;
 
 function displayAuthState(session) {
+  if(!session || session.user.id !== activeUserId){ $("thought15Input").value=""; $("thought15List").replaceChildren(); $("thought15Status").textContent=""; }
   authReady = true;
   refreshScheduleAccount15(session?.user?.id || null);
   const loggedIn = Boolean(session && session.user);
@@ -2172,7 +2211,7 @@ deleteAccountButton.addEventListener("click", async () => {
       for(const prefix of [scheduleStoragePrefix15,iconStoragePrefix15,doneStoragePrefix15])localStorage.removeItem(prefix+user.id);
       const prefixes = ["fokuskompisen09-routine-draft:" + user.id + ":"];
       const exactKeys = ["fokuskompisen09-kickoff:" + user.id,
-        "fokuskompisen10-welcome:" + user.id];
+        "fokuskompisen10-welcome:" + user.id, "fokuskompisen15-thoughts:" + user.id];
       for (let i = localStorage.length - 1; i >= 0; i--) {
         const key = localStorage.key(i);
         if (key && (prefixes.some(prefix => key.startsWith(prefix)) || exactKeys.includes(key))) localStorage.removeItem(key);
@@ -2676,8 +2715,15 @@ body[data-theme="dark"] #mainMenu #deleteAccountButton{color:#ffb8bf !important}
   const list=energyMessages[selectedEnergy()][prefs.personality];
   $('pet15Message').textContent=list[peppIndex++%list.length];
  }
+ function timeGreeting(now,personality){
+  const h=now.getHours();
+  const greeting=h<5?'Hej i natten!':h<10?'God morgon!':h<17?'Hej!':h<22?'God kväll!':'Hej i natten!';
+  const day=Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/86400000);
+  const choices=messages[personality]||messages.warm;
+  return greeting+' '+choices[day%choices.length];
+ }
  let msgIndex=0;
- function apply(){if(!prefs)return;const a=animals.find(a=>a[0]===prefs.animal)||animals[0];const avatar=document.querySelector('#pet15Card .pet15Avatar');avatar.replaceChildren();const img=document.createElement('img');img.src=path(a[0]);img.alt=a[1];avatar.append(img);$('pet15Title').textContent=(prefs.name.trim()||'Din djurkompis')+' 💜';$('pet15Card').hidden=!prefs.visible;const greeting=messages[prefs.personality][0];$('pet15Message').textContent=prefs.frequency==='never'?'':greeting;}
+ function apply(){if(!prefs)return;const a=animals.find(a=>a[0]===prefs.animal)||animals[0];const avatar=document.querySelector('#pet15Card .pet15Avatar');avatar.replaceChildren();const img=document.createElement('img');img.src=path(a[0]);img.alt=a[1];avatar.append(img);$('pet15Title').textContent=(prefs.name.trim()||'Din djurkompis')+' 💜';$('pet15Card').hidden=!prefs.visible;const greeting=timeGreeting(new Date(),prefs.personality);$('pet15Message').textContent=prefs.frequency==='never'?'':greeting;}
  function selectAnimal(id){selected=id;grid.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.animal===id)));$('pet15PreviewImg').src=path(id);$('pet15PreviewImg').alt=animals.find(a=>a[0]===id)[1];$('pet15PreviewName').textContent=animals.find(a=>a[0]===id)[1]}
  animals.forEach(([id,name])=>{const b=document.createElement('button');b.type='button';b.className='pet15Animal';b.dataset.animal=id;const img=document.createElement('img');img.src=path(id);img.alt='';img.loading='lazy';const span=document.createElement('span');span.textContent=name;b.append(img,span);b.addEventListener('click',()=>selectAnimal(id));grid.append(b)});
  function populate(){const x=prefs||defaults();selectAnimal(x.animal);$('pet15Name').value=x.name;$('pet15Personality').value=x.personality;$('pet15Frequency').value=x.frequency;$('pet15Visible').checked=x.visible;status.textContent=''}
