@@ -552,6 +552,25 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 #addTaskPage legend{font-weight:700;padding:0 6px}
 #addTaskPage .entryTypeChoice{display:inline-flex;align-items:center;gap:8px;margin:6px 18px 6px 0;font-weight:600;cursor:pointer}
 #addTaskPage .entryTypeChoice input[type=radio]{width:22px;height:22px;min-height:0;padding:0;margin:0;accent-color:#7856a2}
+/* Tydlig fokusmarkering för tangentbord */
+:focus-visible{outline:3px solid #7856a2;outline-offset:2px}
+/* Enkelt läge: färre val, större text och knappar, lugnare utseende */
+body.simple15{font-size:18px;line-height:1.6;padding-bottom:96px}
+body.simple15 section{box-shadow:none;border:1px solid #d9c8e8}
+body.simple15 button{min-height:56px;padding:14px 20px;font-size:1.05em}
+body.simple15 input:not([type=checkbox]):not([type=radio]),body.simple15 select,body.simple15 textarea{min-height:56px;font-size:1em}
+body.simple15 input[type=checkbox]{width:28px;height:28px}
+body.simple15 #mainMenu button{display:block;width:100%;text-align:left;margin:8px 0}
+body.simple15 #mainMenu summary{display:none}
+body.simple15 #menuSearch13,body.simple15 label[for=menuSearch13]{display:none}
+body.simple15 #pet15Card,body.simple15 #mood12Panel,body.simple15 #feeling,body.simple15 label[for=feeling],body.simple15 #name,body.simple15 label[for=name]{display:none}
+body.simple15 #symbolWrap{display:none!important}
+#simpleNav15{display:none}
+body.simple15 #simpleNav15{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:50;background:#fff;border-top:2px solid #d9c8e8;padding:8px;gap:8px}
+body.simple15 #simpleNav15 button{flex:1;margin:0;font-weight:700}
+#simpleNext15{border:2px solid #7856a2}
+#simpleNext15 .simpleNextName{font-size:1.35em;font-weight:700;margin:8px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
     
@@ -619,7 +638,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 
 </section>
     
-<section id="homePage" hidden><h2 id="hello">Hej!</h2><div id="pet15Card" aria-label="Djurkompisen">
+<section id="homePage" hidden><h2 id="hello">Hej!</h2><div class="panel" id="simpleNext15" hidden><h3>🌿 Nästa sak</h3><p class="simpleNextName" id="simpleNextName15"></p><div class="actions"><button type="button" id="simpleNextDone15">✅ Klar</button><button type="button" class="alt" id="simpleNextSkip15">Hoppa över</button></div><p class="small" id="simpleNextHint15">En sak i taget. Du bestämmer takten.</p></div><div id="pet15Card" aria-label="Djurkompisen">
  <div class="pet15Head"><span class="pet15Avatar" role="img" aria-label="Uggla">🦉</span><div><strong id="pet15Title">Din djurkompis 💜</strong><p id="pet15Message" aria-live="polite">Hej! Vi tar en sak i taget.</p></div></div>
  <button type="button" id="pet15Choose">🐾 Välj eller ändra djurkompis</button>
   <button type="button" id="pet15Toggle" aria-expanded="false" aria-controls="pet15Actions">🐾 Vad kan jag hjälpa dig med?</button>
@@ -673,7 +692,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <p id="focus11Status" role="status" aria-live="polite"></p></div>
 <p class="small">Fokusläge skapar inga nya uppgifter och ändrar inget förrän du väljer ”Jag är klar”.</p>
 </section>
-<section id="addTaskPage"><h2>➕ Lägg till</h2><form id="add"><fieldset><legend>Var ska det hamna?</legend><label class="entryTypeChoice"><input type="radio" name="entryType" value="schedule" checked> 📅 Schema</label><label class="entryTypeChoice"><input type="radio" name="entryType" value="task"> ✅ Uppgift</label><p class="small">Schema är förvalt. Välj Uppgift bara om du själv vill att det ska bli en uppgift.</p></fieldset><label for="task">Vad vill du lägga in?</label><input id="task" required maxlength="150" placeholder="Till exempel handla mat"><div class="flex"><div><label for="date">Datum (frivilligt)</label><input type="date" id="date"></div><div id="priorityWrap" hidden><label for="priority">Din prioritet</label><select id="priority"><option value="today">Måste göras idag</option><option value="soon">Bra om det blir gjort</option><option value="later">Kan vänta</option></select></div></div><div class="flex"><div id="repeatWrap" hidden><label for="repeat">Upprepa</label><select id="repeat"><option value="none">Inte återkommande</option><option value="daily">Varje dag</option><option value="weekly">Varje vecka</option></select></div><div><label for="remind" id="remindLabel">Tid (frivilligt)</label><input type="time" id="remind"></div></div><button>Lägg till</button></form><p class="small">Du bestämmer vad som är viktigast. Fokuskompisen bestämmer aldrig åt dig.</p></section>
+<section id="addTaskPage"><h2>➕ Lägg till</h2><form id="add"><fieldset><legend>Var ska det hamna?</legend><label class="entryTypeChoice"><input type="radio" name="entryType" value="schedule" checked> 📅 Schema</label><label class="entryTypeChoice"><input type="radio" name="entryType" value="task"> ✅ Uppgift</label><p class="small">Schema är förvalt. Välj Uppgift bara om du själv vill att det ska bli en uppgift.</p></fieldset><label for="task">Vad vill du lägga in?</label><input id="task" required maxlength="150" placeholder="Till exempel handla mat"><div class="flex"><div><label for="date" id="dateLabel">Datum (frivilligt – tomt betyder varje dag)</label><input type="date" id="date"><div class="actions"><button type="button" class="alt" id="dateToday">Idag</button><button type="button" class="alt" id="dateTomorrow">Imorgon</button><button type="button" class="alt" id="dateClear">Varje dag</button></div></div><div id="symbolWrap"><label for="entrySymbol">Symbol</label><select id="entrySymbol"><option>🌷</option><option>🌅</option><option>🥣</option><option>🧹</option><option>📚</option><option>🚶</option><option>🛒</option><option>☕</option><option>💊</option><option>🛁</option><option>🌙</option><option>💜</option><option>🐕</option><option>🍽️</option><option>🎒</option><option>🎮</option></select></div><div id="priorityWrap" hidden><label for="priority">Din prioritet</label><select id="priority"><option value="today">Måste göras idag</option><option value="soon">Bra om det blir gjort</option><option value="later">Kan vänta</option></select></div></div><div class="flex"><div id="repeatWrap" hidden><label for="repeat">Upprepa</label><select id="repeat"><option value="none">Inte återkommande</option><option value="daily">Varje dag</option><option value="weekly">Varje vecka</option></select></div><div><label for="remind" id="remindLabel">Tid (frivilligt)</label><input type="time" id="remind"></div></div><button>Lägg till</button><p id="addStatus" role="status" aria-live="polite"></p></form><p class="small">Du bestämmer vad som är viktigast. Fokuskompisen bestämmer aldrig åt dig.</p></section>
 <section id="progressPage" hidden aria-labelledby="progressHeading">
 <h2 id="progressHeading">💜 Mina framsteg</h2>
 <p>Här får du se det du har gjort, i din egen takt. Det finns inga mål du måste nå.</p>
@@ -708,7 +727,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 </section>
 <section id="remindersPage"><h2>🔔 Mina påminnelser</h2><p class="small">Påminnelser visas när appen är öppen. Inga pushnotiser skickas när appen är stängd.</p><div id="reminders" aria-live="polite"></div></section>
 <section id="thoughts15Page" hidden><h2>📝 Tanketömning</h2><p>Skriv ner det som snurrar i huvudet. Du behöver inte göra något åt det just nu.</p><p class="small">Tankarna sparas bara i denna webbläsare för ditt konto, utan kryptering. De ingår inte i säkerhetskopian. Om du gör en tanke till en uppgift synkroniseras uppgiften med ditt konto.</p><label for="thought15Input">Vad tänker du på?</label><textarea id="thought15Input" maxlength="1000" placeholder="Skriv en tanke eller idé…"></textarea><button type="button" id="thought15Add">Spara tanke</button><p id="thought15Status" role="status" aria-live="polite"></p><div id="thought15List"></div></section><section id="tasksPage"><h2>📝 Mina uppgifter</h2><div id="tasks"></div></section><section id="dailyPage"><h2>🌷 Min dag</h2><button type="button" id="gentleDayToggle" class="alt" aria-pressed="false">💜 Idag orkar jag inte</button><div id="gentleDayNote" class="panel" hidden role="status">Du får ta en sak i taget. Här visas bara uppgifter som du markerat som måste göras idag. Resten finns kvar. Du behöver inte göra allt.</div><div id="daily"></div></section>
-  <section id="schedule"><h2>📅 Mitt dagsschema</h2><p class="small">Välj en symbol för varje aktivitet och bocka av det du gjort. Dina befintliga aktiviteter finns kvar.</p><button type="button" id="addScheduleActivity">➕ Lägg till aktivitet</button><div id="scheduleActivities" aria-live="polite"></div></section>
+  <section id="schedule"><h2>📅 Mitt dagsschema</h2><p class="small">Här ser du dagens aktiviteter och det som kommer. Aktiviteter utan datum gäller varje dag. Schemat sparas på ditt konto och ingår i säkerhetskopian. Välj en symbol för varje aktivitet och bocka av det du gjort.</p><button type="button" id="addScheduleActivity">➕ Lägg till aktivitet</button><div id="scheduleActivities" aria-live="polite"></div></section>
   <section id="weekPage"><h2>🗓️ Veckans överblick</h2><div class="week" id="week"></div></section>
 <section id="kickoffPage" hidden aria-labelledby="kickoffHeading">
 <h2 id="kickoffHeading">🌱 Hjälp mig komma igång</h2>
@@ -732,7 +751,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <div id="diaryContent15" hidden><p class="small" id="diarySecurity15"></p><label for="diaryDate15">Datum</label><input id="diaryDate15" type="date"><label for="diaryMood15">Hur känns dagen?</label><select id="diaryMood15"><option value="">Vill inte välja</option><option>😊 Glad</option><option>🙂 Okej</option><option>😴 Trött</option><option>😢 Ledsen</option><option>😣 Stressad</option><option>🌿 Lugn</option></select><label for="diaryText15">Vill du skriva något?</label><textarea id="diaryText15" maxlength="10000" rows="5" placeholder="Idag har jag..."></textarea><div class="actions"><button type="button" id="diarySave15">Spara inlägg</button><button type="button" id="diaryNew15" class="alt">Nytt inlägg</button><button type="button" id="diarySupport15" class="alt">🦊 Ge mig stöd</button></div><p id="diarySupportText15" aria-live="polite"></p><p id="diaryStatus15" role="status"></p><h3>Mina tidigare dagar</h3><label for="diaryView15">Visa som</label><select id="diaryView15"><option value="list">Lista</option><option value="calendar">Kalender</option></select><div id="diaryEntries15"></div><h3>🔒 Skydd och säkerhetskopia</h3><p class="small">PIN skyddar dagbokens krypterade data på enheten. En kort PIN ger svagare skydd än ett långt lösenord. Glömmer du PIN kan inläggen inte återställas utan en säkerhetskopia.</p><div class="actions"><button type="button" id="diaryLockNow15" class="alt">Lås dagboken</button><button type="button" id="diaryExport15" class="alt">Exportera krypterad säkerhetskopia</button><label class="alt" for="diaryImport15" style="padding:10px">Importera säkerhetskopia</label><input type="file" id="diaryImport15" accept=".json,application/json"></div><p class="small">Säkerhetskopior skyddas med ett separat lösenord. Vid import läggs inlägg till utan dubbletter.</p></div></section>
 <section id="stepsPage"><h2>👣 Små steg</h2><label for="choose">Välj en uppgift</label><select id="choose"></select><div id="steps" class="panel">Välj en uppgift för att få hjälp med små steg.</div></section>
 <section id="pausePage"><h2>☕ Pauskompis</h2><p>En paus är också viktig. Starta en paus på 20 minuter när du vill.</p><div id="clock">20:00</div><button id="start">Starta paus</button><button class="alt" id="stop">Stoppa och återställ</button><p id="pause" class="panel">Du bestämmer när du är redo igen.</p></section>
-<section id="backupPage"><h2>💾 Säkerhetskopia</h2><p>Exportera dina uppgifter till en JSON-fil innan du uppdaterar eller byter mobil. Förvara filen privat – den kan innehålla personliga uppgifter.</p><div class="actions"><button type="button" id="export">Ladda ner säkerhetskopia</button><label for="import" class="alt" tabindex="0" style="display:inline-block;padding:10px;border-radius:9px;cursor:pointer">Välj säkerhetskopia</label><input type="file" id="import" accept=".json,application/json" style="max-width:240px"></div><p class="notice warning">Import ersätter uppgifterna på det inloggade kontot efter synkronisering. Exportera gärna en kopia först. Du får bekräfta innan något ändras.</p><p id="status" role="status"></p><div class="panel" id="syncPanel"><h3>☁️ Mina uppgifter på mitt konto</h3><p id="syncStatus" role="status" aria-live="polite">Kontrollerar synkronisering…</p><button type="button" id="migrateTasks" hidden>📥 Kopiera mina tidigare uppgifter till kontot</button><p class="small">Dina tidigare lokala uppgifter raderas inte. Behåll din JSON-säkerhetskopia.</p></div></section>
+<section id="backupPage"><h2>💾 Säkerhetskopia</h2><p>Exportera dina uppgifter och ditt dagsschema till en JSON-fil innan du uppdaterar eller byter mobil. Förvara filen privat – den kan innehålla personliga uppgifter.</p><div class="actions"><button type="button" id="export">Ladda ner säkerhetskopia</button><label for="import" class="alt" tabindex="0" style="display:inline-block;padding:10px;border-radius:9px;cursor:pointer">Välj säkerhetskopia</label><input type="file" id="import" accept=".json,application/json" style="max-width:240px"></div><p class="notice warning">Import ersätter uppgifterna på det inloggade kontot efter synkronisering. Exportera gärna en kopia först. Du får bekräfta innan något ändras.</p><p id="status" role="status"></p><div class="panel" id="syncPanel"><h3>☁️ Mina uppgifter på mitt konto</h3><p id="syncStatus" role="status" aria-live="polite">Kontrollerar synkronisering…</p><button type="button" id="migrateTasks" hidden>📥 Kopiera mina tidigare uppgifter till kontot</button><p class="small">Dina tidigare lokala uppgifter raderas inte. Behåll din JSON-säkerhetskopia.</p></div></section>
 <section id="ideasPage"><h2>💡 Idébank</h2>
 <h3>🌷 Mina idéer</h3><div id="ideas"></div><p id="idea" class="panel">Välj en liten idé om du vill.</p>
 <div class="panel" id="smartIdeasPanel"><h3>✨ Smarta förslag</h3><p>Välj ett område och något du vill ha hjälp med. Förslagen fungerar även utan internet.</p>
@@ -756,6 +775,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 </section>
 <section id="settingsPage">
   <h2>⚙️ Inställningar</h2>
+  <div class="panel"><h3>🌿 Enkelt läge</h3><p>Färre val i menyn, större text och knappar, en sak i taget på startsidan och stora knappar längst ner. Inget försvinner – stäng av läget så kommer allt tillbaka.</p><label><input type="checkbox" id="simpleMode15"> Använd enkelt läge</label></div>
   <div class="panel" id="pet15SettingsAccess"><h3>🐾 Min djurkompis</h3><p>Här kan du visa din djurkompis igen, byta djur, namn och personlighet eller ändra hur ofta den pratar.</p><button type="button" id="pet15SettingsOpen">🐾 Visa eller ändra min djurkompis</button></div>
     <h3>🏠 Anpassa min startsida</h3>
 <p>Välj vad du vill se på din startsida:</p>
@@ -817,6 +837,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <h2 id="helpHeading">❓ Hjälp och information</h2>
 <p>Här hittar du svar i din egen takt. Tryck på en fråga för att läsa mer.</p>
 <h3>🌱 Kom igång</h3>
+<details><summary>Vad är Enkelt läge?</summary><p>Enkelt läge ger färre val i menyn, större text och knappar, en sak i taget på startsidan och stora knappar längst ner. Du slår på och av det under <strong>Inställningar</strong>. Inget försvinner – stänger du av läget kommer allt tillbaka.</p></details>
 <details><summary>Hur lägger jag till något?</summary><p>Öppna menyn och välj <strong>Lägg till</strong>. Det du lägger in hamnar som standard i <strong>Mitt dagsschema</strong>. Välj <strong>Uppgift</strong> i formuläret om du i stället vill att det ska bli en uppgift under <strong>Mina uppgifter</strong>.</p></details>
 <details><summary>Hur får jag hjälp med små steg?</summary><p>Välj <strong>Hjälp mig komma igång</strong> eller <strong>Små steg</strong> i menyn. Du kan ta en sak i taget och pausa när du behöver.</p></details>
 <details><summary>Hur planerar jag min dag?</summary><p>Öppna <strong>Min dag</strong> eller <strong>Mitt dagsschema</strong>. Välj det som passar dig och din energinivå.</p></details>
@@ -834,7 +855,7 @@ body[data-theme="dark"] .calm14Choices button:focus-visible,body[data-theme="dar
 <h3>💜 Mer hjälp</h3>
 <p><button type="button" id="helpOpenWelcome10">Visa välkomstguiden igen</button></p>
 <p class="small">Kontakt och feedback: en officiell kontaktväg läggs till inför lanseringen.</p>
-</section></main><footer>Fokuskompisen 1.5 TEST 💜 · Sparar lokalt på enheten · Säkerhetskopiera regelbundet · Fungerar utan internet</footer>
+</section></main><nav id="simpleNav15" aria-label="Enkel navigering"><button type="button" data-simple-page="home">🏠 Idag</button><button type="button" data-simple-page="schedule">📅 Schema</button><button type="button" data-simple-page="addTask">➕ Lägg till</button><button type="button" data-simple-page="tasks">✅ Uppgifter</button></nav><footer>Fokuskompisen 1.5 TEST 💜 · Sparar lokalt på enheten · Säkerhetskopiera regelbundet · Fungerar utan internet</footer>
 <script> const menuButton = document.getElementById("menuButton");
 const mainMenu = document.getElementById("mainMenu");
 const pages = {
@@ -992,7 +1013,7 @@ soundVolume.addEventListener("input", () => {
 });
 
     // Isolerad testlagring, rör inte version 0.6
-const EMPTY={name:"",feeling:"",energy:"",tasks:[],routines:[],moodHistory12:[]};
+const EMPTY={name:"",feeling:"",energy:"",tasks:[],routines:[],moodHistory12:[],schedule:[],scheduleMigrated15:false};
 let state=JSON.parse(JSON.stringify(EMPTY));
 // Fokuskompisen 1.1 – isolerat fokusläge. Inga nya lagringsnycklar eller databastabeller.
 let focus11Started=false;
@@ -1042,6 +1063,7 @@ function drawAccountState() {
   $("name").value = state.name || "";
   $("feeling").value = state.feeling || "";
   greeting(); energy(); render(); renderRoutines09(); visual09Sync();
+  renderVisualSchedule15(); updateHomeSchedule();
 }
 function queueSync() {
   if (!activeUserId || !syncReady) return;
@@ -1475,6 +1497,10 @@ updateHomeReminders();
   });
   });
   $("daily").innerHTML="";
+  const todaysSchedule=scheduleForDate15(dateKey());
+  const scheduleDiv=document.createElement("div");scheduleDiv.className="panel";
+  scheduleDiv.innerHTML="<strong>📅 Dagens schema</strong>"+(todaysSchedule.length?"<ul>"+todaysSchedule.map(e=>"<li>"+esc(e.icon||"🌷")+" "+(e.time?esc(e.time)+" – ":"")+esc(e.name)+"</li>").join("")+"</ul>":"<p>Inget i schemat idag.</p>");
+  $("daily").append(scheduleDiv);
   Object.entries(priorities).forEach(([k,label])=>{
     if(gentleDayActive && k!=="today")return;
     const items=state.tasks.filter(t=>!t.done&&t.priority===k&&(!t.date||dueOn(t,dateKey())||(t.repeat==="none"&&t.date<dateKey())));
@@ -1485,10 +1511,10 @@ updateHomeReminders();
   });
   $("week").innerHTML="";
   for(let i=0;i<7;i++){
-    const d=new Date();d.setDate(d.getDate()+i);const day=dateKey(d),items=state.tasks.filter(t=>dueOn(t,day));
+    const d=new Date();d.setDate(d.getDate()+i);const day=dateKey(d),items=state.tasks.filter(t=>dueOn(t,day)),scheduleItems=scheduleForDate15(day);
     const div=document.createElement("div");div.className="panel";
-    div.innerHTML="<strong>"+(i===0?"Idag":esc(d.toLocaleDateString("sv-SE",{weekday:"long"})))+"</strong><p class='small'>"+esc(d.toLocaleDateString("sv-SE",{day:"numeric",month:"short"}))+"</p>"+(items.length?"<ul>"+items.map(t=>"<li>"+esc(t.name)+"</li>").join("")+"</ul>":"<p class='small'>Inget planerat</p>");
-    div.querySelectorAll("li").forEach(li=>{const b=document.createElement("button");b.type="button";b.className="alt";b.textContent="🌱 Små steg";b.onclick=()=>window.fokusKickoffOpen15?.(li.firstChild.textContent);li.append(" ",b);});
+    div.innerHTML="<strong>"+(i===0?"Idag":esc(d.toLocaleDateString("sv-SE",{weekday:"long"})))+"</strong><p class='small'>"+esc(d.toLocaleDateString("sv-SE",{day:"numeric",month:"short"}))+"</p>"+((items.length||scheduleItems.length)?"<ul>"+scheduleItems.map(e=>"<li data-schedule='1'>"+esc(e.icon||"🌷")+" "+(e.time?esc(e.time)+" – ":"")+esc(e.name)+"</li>").join("")+items.map(t=>"<li>"+esc(t.name)+"</li>").join("")+"</ul>":"<p class='small'>Inget planerat</p>");
+    div.querySelectorAll("li:not([data-schedule])").forEach(li=>{const b=document.createElement("button");b.type="button";b.className="alt";b.textContent="🌱 Små steg";b.onclick=()=>window.fokusKickoffOpen15?.(li.firstChild.textContent);li.append(" ",b);});
     $("week").append(div);
   }
   const old=$("choose").value;
@@ -1515,20 +1541,26 @@ function updateEntryTypeFields15(){
   const isTask=entryTypeIsTask15();
   $("priorityWrap").hidden=!isTask;
   $("repeatWrap").hidden=!isTask;
+  $("symbolWrap").hidden=isTask;
+  $("dateClear").hidden=isTask;
   $("remindLabel").textContent=isTask?"Påminn mig i appen (frivilligt)":"Tid (frivilligt)";
+  $("dateLabel").textContent=isTask?"Datum (frivilligt)":"Datum (frivilligt – tomt betyder varje dag)";
 }
 document.querySelectorAll('input[name="entryType"]').forEach(radio=>radio.addEventListener("change",updateEntryTypeFields15));
 updateEntryTypeFields15();
+$("dateToday").onclick=()=>{$("date").value=dateKey();};
+$("dateTomorrow").onclick=()=>{$("date").value=addDays(dateKey(),1);};
+$("dateClear").onclick=()=>{$("date").value="";};
 $("add").onsubmit=e=>{
   e.preventDefault();const name=$("task").value.trim();if(!name)return;
   if(!entryTypeIsTask15()){
     // Dagsschemat är kontobundet; utan inloggning behålls texten så inget går förlorat.
-    if(!addScheduleEntry15(name,$("date").value,$("remind").value)){alert("Logga in för att lägga till i dagsschemat, eller välj Uppgift.");return;}
-    $("add").reset();updateEntryTypeFields15();alert("📅 Det har lagts till i ditt dagsschema! 💜");return;
+    if(!addScheduleEntry15(name,$("date").value,$("remind").value,$("entrySymbol").value)){$("addStatus").textContent="Logga in och vänta tills kontot har laddats för att lägga till i dagsschemat, eller välj Uppgift.";return;}
+    $("add").reset();updateEntryTypeFields15();$("addStatus").textContent="📅 Klart! ”"+name+"” finns nu i ditt dagsschema. 💜";return;
   }
   const repeat=$("repeat").value;
   state.tasks.push({id:String(Date.now())+Math.random(),name,date:$("date").value||(repeat!=="none"?dateKey():""),priority:$("priority").value,repeat,remind:$("remind").value,done:false,stepsDone:[]});
-  save();$("add").reset();updateEntryTypeFields15();render();alert("✅ Uppgiften har lagts till! 💜");
+  save();$("add").reset();updateEntryTypeFields15();render();$("addStatus").textContent="✅ Klart! ”"+name+"” finns nu bland dina uppgifter. 💜";
 };
 $("name").value=state.name||"";$("feeling").value=state.feeling||"";
 $("name").oninput=e=>{state.name=e.target.value;save();greeting()};
@@ -1699,7 +1731,14 @@ const playedReminderSounds = new Set();
     const [h,m]=t.remind.split(":").map(Number);
     return (!t.date || dueOn(t,today)) && h*60+m<=current;
   });
-        
+  // Påminnelser även för dagens schemaaktiviteter med tid.
+  scheduleForDate15(today).forEach(e=>{
+    if(!e.time)return;
+    if(Array.isArray(e.doneDates)&&e.doneDates.includes(today))return;
+    const [h,m]=e.time.split(":").map(Number);
+    if(h*60+m<=current)items.push({id:"schedule-"+e.id,name:e.name,remind:e.time});
+  });
+
 items.forEach(t => {
   const [h, m] = t.remind.split(":").map(Number);
   const key = today + "-" + t.id + "-" + t.remind;
@@ -1714,7 +1753,7 @@ items.forEach(t => {
 }
 setInterval(renderReminders,60000);
 $("export").onclick=()=>{
-  const backup={app:"Fokuskompisen",version:"0.7",exportedAt:new Date().toISOString(),data:state};
+  const backup={app:"Fokuskompisen",version:"1.5",exportedAt:new Date().toISOString(),data:state};
   const blob=new Blob([JSON.stringify(backup,null,2)],{type:"application/json"});
   const url=URL.createObjectURL(blob),a=document.createElement("a");
   a.href=url;a.download="Fokuskompisen_sakerhetskopia_"+dateKey()+".json";document.body.append(a);a.click();a.remove();
@@ -1734,11 +1773,11 @@ $("import").onchange=async e=>{
       steps:r.steps.filter(x=>x && typeof x.text==="string").slice(0,30).map(x=>({id:String(x.id || "s-"+Math.random()),text:x.text.slice(0,120)})),
       checkedDate:typeof r.checkedDate==="string"?r.checkedDate:"", checkedIds:Array.isArray(r.checkedIds)?r.checkedIds.map(String).slice(0,30):[]
     })) : [];
-    const next={...EMPTY,moodHistory12:Array.isArray(data.moodHistory12)?data.moodHistory12.filter(e=>e&&typeof e.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&["low","medium","high"].includes(e.energy)).slice(-30):[],routines:validRoutines,name:String(data.name||"").slice(0,100),feeling:String(data.feeling||"").slice(0,5000),energy:String(data.energy||""),tasks:data.tasks.map(t=>({...t,name:t.name.slice(0,150),repeat:["none","daily","weekly"].includes(t.repeat)?t.repeat:"none",remind:/^([01]\d|2[0-3]):[0-5]\d$/.test(t.remind||"")?t.remind:""}))};
+    const next={...EMPTY,moodHistory12:Array.isArray(data.moodHistory12)?data.moodHistory12.filter(e=>e&&typeof e.date==="string"&&/^\d{4}-\d{2}-\d{2}$/.test(e.date)&&["low","medium","high"].includes(e.energy)).slice(-30):[],routines:validRoutines,name:String(data.name||"").slice(0,100),feeling:String(data.feeling||"").slice(0,5000),energy:String(data.energy||""),schedule:Array.isArray(data.schedule)?sanitizeSchedule15(data.schedule):scheduleEntries15(),scheduleMigrated15:true,tasks:data.tasks.map(t=>({...t,name:t.name.slice(0,150),repeat:["none","daily","weekly"].includes(t.repeat)?t.repeat:"none",remind:/^([01]\d|2[0-3]):[0-5]\d$/.test(t.remind||"")?t.remind:""}))};
     const prev=state;state=next;
     if(!save()){state=prev;throw Error("Det gick inte att spara importen.")}
-    $("name").value=state.name;$("feeling").value=state.feeling;greeting();energy();render();renderRoutines09();
-    $("status").textContent="Importen är klar. Kontrollera dina uppgifter.";
+    $("name").value=state.name;$("feeling").value=state.feeling;greeting();energy();render();renderRoutines09();renderVisualSchedule15();updateHomeSchedule();
+    $("status").textContent="Importen är klar. Kontrollera dina uppgifter och ditt schema.";
   }catch(err){$("status").textContent="Importen misslyckades: "+err.message}
   finally{e.target.value=""}
 };
@@ -1842,15 +1881,21 @@ $("routineAdd").addEventListener("click",()=>{
 let routineDate09=routineToday09();setInterval(()=>{if(routineDate09!==routineToday09()){routineDate09=routineToday09();renderRoutines09();}},60000);
 
 if("serviceWorker" in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
-// 1.5: Kontobunden lagring. Äldre globala testaktiviteter importeras inte automatiskt.
+// Dagsschemat sparas i kontots state (state.schedule) och synkas därför med
+// kontot och ingår i JSON-säkerhetskopian, precis som uppgifterna.
+// Varje aktivitet: {id, name, date, time, icon, doneDates}
+// date tom = varje dag. date satt = bara den dagen. doneDates = avbockade dagar.
+// Äldre aktiviteter som bara fanns lokalt i webbläsaren flyttas över automatiskt
+// första gången kontot laddas på enheten; de gamla lokala nycklarna lämnas kvar.
 const scheduleStoragePrefix15 = "fokuskompisen15schedule:account:";
 const iconStoragePrefix15 = "fokuskompisen15icons:account:";
 const doneStoragePrefix15 = "fokuskompisen15done:account:";
-let scheduleActivities = [];
+const scheduleMigratedPrefix15 = "fokuskompisen15scheduleMigrated:account:";
 const scheduleButton = document.getElementById("addScheduleActivity");
 const visualIcons15 = ["🌅","🥣","🧹","📚","🚶","🛒","☕","💊","🛁","🌙","💜","🐕","🍽️","🪥","🚿","🛏️","☀️","🎒","🧸","🎮"];
-let visualIconsSaved15 = {};
-let visualDone15 = {};
+let legacySchedule15 = [];
+let legacyIcons15 = {};
+let legacyDone15 = {};
 let scheduleAccount15 = null;
 function readVisual15(key){try {const x=JSON.parse(localStorage.getItem(key)||"{}");return x&&typeof x==="object"&&!Array.isArray(x)?x:{};}catch{return {};}}
 function scheduleKey15(prefix){return scheduleAccount15 ? prefix+scheduleAccount15 : null;}
@@ -1858,20 +1903,98 @@ function refreshScheduleAccount15(id){
  const next=id||null;
  if(scheduleAccount15===next)return;
  scheduleAccount15=next;
- scheduleActivities=[];visualIconsSaved15={};visualDone15={};
+ legacySchedule15=[];legacyIcons15={};legacyDone15={};
  if(next){
   try {const data=JSON.parse(localStorage.getItem(scheduleKey15(scheduleStoragePrefix15))||"[]");
-   scheduleActivities=Array.isArray(data)?data.filter(v=>typeof v==="string"):[];
-  }catch(_){scheduleActivities=[];}
-  visualIconsSaved15=readVisual15(scheduleKey15(iconStoragePrefix15));
-  visualDone15=readVisual15(scheduleKey15(doneStoragePrefix15));
+   legacySchedule15=Array.isArray(data)?data.filter(v=>typeof v==="string"):[];
+  }catch(_){legacySchedule15=[];}
+  legacyIcons15=readVisual15(scheduleKey15(iconStoragePrefix15));
+  legacyDone15=readVisual15(scheduleKey15(doneStoragePrefix15));
  }
  renderVisualSchedule15();updateHomeSchedule();
 }
-function saveScheduleMetadata15(){
- if(!scheduleAccount15)return;
- localStorage.setItem(scheduleKey15(iconStoragePrefix15),JSON.stringify(visualIconsSaved15));
- localStorage.setItem(scheduleKey15(doneStoragePrefix15),JSON.stringify(visualDone15));
+function scheduleEntries15(){
+ if(!Array.isArray(state.schedule))state.schedule=[];
+ return state.schedule;
+}
+function sanitizeSchedule15(list){
+ if(!Array.isArray(list))return [];
+ return list.slice(0,1000).filter(e=>e&&typeof e.name==="string"&&e.name.trim()).map(e=>({
+  id:String(e.id||"s-"+Date.now()+"-"+Math.random().toString(36).slice(2)),
+  name:e.name.slice(0,160),
+  date:/^\d{4}-\d{2}-\d{2}$/.test(e.date||"")?e.date:"",
+  time:/^([01]\d|2[0-3]):[0-5]\d$/.test(e.time||"")?e.time:"",
+  icon:typeof e.icon==="string"&&e.icon?e.icon.slice(0,8):"🌷",
+  doneDates:Array.isArray(e.doneDates)?e.doneDates.filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).slice(-60):[]
+ }));
+}
+function splitSchedule15(value){const match=value.match(/^([01]?\d|2[0-3]):[0-5]\d\s*[–-]\s*(.*)$/);return match?{time:match[0].slice(0,5),name:match[2]}:{time:"",name:value};}
+// Tolkar datum som tidigare skrevs in i namnet, t.ex. "Möte · fre 15 jan. 2027".
+function parseLegacySchedule15(value){
+ const parts=splitSchedule15(value);
+ const months={jan:1,feb:2,mar:3,apr:4,maj:5,jun:6,jul:7,aug:8,sep:9,okt:10,nov:11,dec:12};
+ const m=parts.name.match(/^(.*) · .*?(\d{1,2}) (jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec)\.? (\d{4})$/i);
+ if(!m)return {name:parts.name,date:"",time:parts.time};
+ const date=m[4]+"-"+String(months[m[3].toLowerCase()]).padStart(2,"0")+"-"+String(m[2]).padStart(2,"0");
+ return {name:m[1],date,time:parts.time};
+}
+function migrateLegacySchedule15(){
+ if(!scheduleAccount15||activeUserId!==scheduleAccount15||!syncReady)return;
+ const flagKey=scheduleKey15(scheduleMigratedPrefix15);
+ try{if(localStorage.getItem(flagKey)==="1")return;}catch(_){return;}
+ const entries=scheduleEntries15();
+ const seen=new Set(entries.map(e=>e.name+"|"+(e.date||"")+"|"+(e.time||"")));
+ let added=0;
+ legacySchedule15.forEach(value=>{
+  const parsed=parseLegacySchedule15(value);
+  const key=parsed.name+"|"+parsed.date+"|"+parsed.time;
+  if(seen.has(key))return;
+  seen.add(key);
+  entries.push({
+   id:"s-"+Date.now()+"-"+Math.random().toString(36).slice(2),
+   name:parsed.name,date:parsed.date,time:parsed.time,
+   icon:legacyIcons15[value]||"🌷",
+   doneDates:legacyDone15[value]?[dateKey()]:[]
+  });
+  added++;
+ });
+ state.scheduleMigrated15=true;
+ if(save()){
+  try{localStorage.setItem(flagKey,"1");}catch(_){}
+  if(added)syncMessage("📅 Ditt dagsschema är nu sparat på kontot.");
+ }
+}
+function scheduleSort15(a,b){
+ if(a.time&&b.time)return a.time.localeCompare(b.time)||a.name.localeCompare(b.name,"sv");
+ if(a.time)return -1;
+ if(b.time)return 1;
+ return a.name.localeCompare(b.name,"sv");
+}
+// Aktiviteter som gäller en viss dag: dagliga (utan datum) + dagens datum.
+function scheduleForDate15(key){
+ return scheduleEntries15().filter(e=>!e.date||e.date===key).slice().sort(scheduleSort15);
+}
+function formatScheduleDate15(date){
+ const parsed=new Date(date+"T12:00:00");
+ if(isNaN(parsed))return date;
+ const text=parsed.toLocaleDateString("sv-SE",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
+ return text.charAt(0).toUpperCase()+text.slice(1);
+}
+function saveSchedule15(){
+ if(!activeUserId||!syncReady)return false;
+ const ok=save();
+ renderVisualSchedule15();updateHomeSchedule();render();
+ return ok;
+}
+// Lägger in en post från Lägg till-formuläret i dagsschemat.
+function addScheduleEntry15(name,date,time,icon){
+ if(!activeUserId||!syncReady)return false;
+ migrateLegacySchedule15();
+ scheduleEntries15().push({
+  id:"s-"+Date.now()+"-"+Math.random().toString(36).slice(2),
+  name,date:date||"",time:time||"",icon:icon||"🌷",doneDates:[]
+ });
+ return saveSchedule15();
 }
 function chooseVisualIcon15(onPick){
  const overlay=document.createElement("div");overlay.className="visual-picker15";
@@ -1885,51 +2008,64 @@ function chooseVisualIcon15(onPick){
  const cancel=document.createElement("button");cancel.type="button";cancel.className="visual-picker-cancel15";cancel.textContent="Avbryt";cancel.onclick=close;
  panel.append(heading,info,grid,cancel);overlay.appendChild(panel);document.body.appendChild(overlay);document.addEventListener("keydown",keyHandler);grid.querySelector("button").focus();
 }
-function saveSchedule15(){if(!scheduleAccount15)return;localStorage.setItem(scheduleKey15(scheduleStoragePrefix15),JSON.stringify(scheduleActivities));updateHomeSchedule();}
-// Lägger in en post från Lägg till-formuläret i dagsschemat. Returnerar false om ingen är inloggad.
-function addScheduleEntry15(name,date,time){
- if(!scheduleAccount15)return false;
- let label=name;
- if(date&&date!==dateKey()){
-  const parsed=new Date(date+"T12:00:00");
-  if(!isNaN(parsed))label=name+" · "+parsed.toLocaleDateString("sv-SE",{weekday:"short",day:"numeric",month:"short",year:"numeric"});
- }
- scheduleActivities.push((time?time+" – ":"")+label);
- saveSchedule15();renderVisualSchedule15();
- return true;
+function scheduleCard15(entry,occurrenceDate,showDate){
+ const card=document.createElement("div");card.className="visual-card15";
+ const icon=document.createElement("button");icon.type="button";icon.className="visual-icon15";icon.textContent=entry.icon||"🌷";icon.setAttribute("aria-label","Byt symbol för "+entry.name);
+ icon.onclick=()=>chooseVisualIcon15(choice=>{entry.icon=choice;saveSchedule15();});
+ const label=document.createElement("div");label.className="visual-label15";
+ const title=document.createElement("strong");title.textContent=(entry.time?entry.time+" – ":"")+entry.name;label.appendChild(title);
+ if(showDate&&entry.date){const sub=document.createElement("div");sub.className="small";sub.textContent=formatScheduleDate15(entry.date);label.appendChild(sub);}
+ if(!entry.date){const sub=document.createElement("div");sub.className="small";sub.textContent="Varje dag";label.appendChild(sub);}
+ const done=Array.isArray(entry.doneDates)&&entry.doneDates.includes(occurrenceDate);
+ const checked=document.createElement("input");checked.type="checkbox";checked.checked=done;checked.setAttribute("aria-label","Markera "+entry.name+" som klar");
+ checked.onchange=()=>{
+  if(!Array.isArray(entry.doneDates))entry.doneDates=[];
+  entry.doneDates=checked.checked?[...new Set([...entry.doneDates,occurrenceDate])].slice(-60):entry.doneDates.filter(d=>d!==occurrenceDate);
+  save();card.classList.toggle("visual-done15",checked.checked);updateHomeSchedule();
+ };
+ const edit=document.createElement("button");edit.type="button";edit.textContent="✏️ Redigera";edit.onclick=()=>openScheduleForm15(entry.id);
+ const del=document.createElement("button");del.type="button";del.textContent="🗑️ Ta bort";
+ del.onclick=()=>{if(!confirm("Vill du ta bort aktiviteten?"))return;state.schedule=scheduleEntries15().filter(e=>e.id!==entry.id);saveSchedule15();};
+ const actions=document.createElement("div");actions.className="visual-actions15";actions.append(edit,del);
+ card.append(icon,label,checked,actions);card.classList.toggle("visual-done15",done);
+ return card;
 }
-function splitSchedule15(value){const match=value.match(/^([01]?\d|2[0-3]):[0-5]\d\s*[–-]\s*(.*)$/);return match?{time:match[0].slice(0,5),name:match[2]}:{time:"",name:value};}
 function renderVisualSchedule15(){
- const container=document.getElementById("scheduleActivities");container.replaceChildren();
+ const container=document.getElementById("scheduleActivities");if(!container)return;
+ container.replaceChildren();
  if(!scheduleAccount15){container.textContent="Logga in för att se ditt personliga dagsschema.";return;}
- if(!scheduleActivities.length){const p=document.createElement("p");p.textContent="Inga aktiviteter ännu. Lägg till en när du vill.";container.appendChild(p);return;}
- const order=scheduleActivities.map((value,index)=>({value,index,...splitSchedule15(value)}));
- order.sort((a,b)=>a.time&&b.time?a.time.localeCompare(b.time):a.time?-1:b.time?1:a.index-b.index);
- order.forEach(({value,index,time,name})=>{
-  const card=document.createElement("div");card.className="visual-card15";
-  const icon=document.createElement("button");icon.type="button";icon.className="visual-icon15";icon.textContent=visualIconsSaved15[value]||"🌷";icon.setAttribute("aria-label","Byt symbol för "+name);
-  icon.onclick=()=>chooseVisualIcon15(choice=>{visualIconsSaved15[value]=choice;saveScheduleMetadata15();renderVisualSchedule15();});
-  const label=document.createElement("div");label.className="visual-label15";const title=document.createElement("strong");title.textContent=(time?time+" – ":"")+name;label.appendChild(title);
-  const checked=document.createElement("input");checked.type="checkbox";checked.checked=!!visualDone15[value];checked.setAttribute("aria-label","Markera "+name+" som klar");checked.onchange=()=>{visualDone15[value]=checked.checked;saveScheduleMetadata15();card.classList.toggle("visual-done15",checked.checked);};
-  const edit=document.createElement("button");edit.type="button";edit.textContent="✏️ Redigera";edit.onclick=()=>openScheduleForm15(index);
-  const del=document.createElement("button");del.type="button";del.textContent="🗑️ Ta bort";del.onclick=()=>{if(!confirm("Vill du ta bort aktiviteten?"))return;scheduleActivities.splice(index,1);delete visualDone15[value];delete visualIconsSaved15[value];saveScheduleMetadata15();saveScheduleMetadata15();saveSchedule15();renderVisualSchedule15();};
-  const actions=document.createElement("div");actions.className="visual-actions15";actions.append(edit,del);
-  card.append(icon,label,checked,actions);card.classList.toggle("visual-done15",checked.checked);container.appendChild(card);
- });
+ migrateLegacySchedule15();
+ const entries=scheduleEntries15();
+ if(!entries.length){const p=document.createElement("p");p.textContent="Inga aktiviteter ännu. Lägg till en när du vill.";container.appendChild(p);return;}
+ const today=dateKey();
+ const todays=scheduleForDate15(today);
+ const upcoming=entries.filter(e=>e.date&&e.date>today).slice().sort((a,b)=>a.date.localeCompare(b.date)||scheduleSort15(a,b));
+ const past=entries.filter(e=>e.date&&e.date<today).slice().sort((a,b)=>b.date.localeCompare(a.date)||scheduleSort15(a,b));
+ const addSection=(heading,list,occurrenceOf,showDate)=>{
+  if(!list.length)return;
+  const h=document.createElement("h3");h.textContent=heading;container.appendChild(h);
+  list.forEach(entry=>container.appendChild(scheduleCard15(entry,occurrenceOf(entry),showDate)));
+ };
+ addSection("🌷 Idag",todays,()=>today,false);
+ addSection("📅 Kommande",upcoming,e=>e.date,true);
+ addSection("🕰️ Tidigare",past,e=>e.date,true);
+ if(!todays.length&&!upcoming.length&&!past.length){const p=document.createElement("p");p.textContent="Inga aktiviteter ännu. Lägg till en när du vill.";container.appendChild(p);}
 }
-function openScheduleForm15(editIndex=null){
- if(!scheduleAccount15){alert("Logga in för att ändra dagsschemat.");return;}
- const existing=editIndex===null?null:scheduleActivities[editIndex];
- const parts=existing?splitSchedule15(existing):{name:"",time:""};
- let selected=existing?(visualIconsSaved15[existing]||"🌷"):"🌅";
+function openScheduleForm15(editId=null){
+ if(!activeUserId||!syncReady){alert("Logga in och vänta tills kontot har laddats för att ändra dagsschemat.");return;}
+ migrateLegacySchedule15();
+ const existing=editId===null?null:scheduleEntries15().find(e=>e.id===editId)||null;
+ let selected=existing?(existing.icon||"🌷"):"🌅";
  const overlay=document.createElement("div");overlay.className="visual-form15";
  const panel=document.createElement("div");panel.className="visual-form-panel15";panel.setAttribute("role","dialog");panel.setAttribute("aria-modal","true");panel.setAttribute("aria-labelledby","scheduleFormTitle15");
  const heading=document.createElement("h3");heading.id="scheduleFormTitle15";heading.textContent=existing?"✏️ Redigera aktivitet":"🌸 Lägg till aktivitet";
  const form=document.createElement("form");form.noValidate=true;
  const nameLabel=document.createElement("label");nameLabel.textContent="Aktivitet";nameLabel.htmlFor="scheduleName15";
- const name=document.createElement("input");name.type="text";name.id="scheduleName15";name.required=true;name.maxLength=160;name.value=parts.name;
+ const name=document.createElement("input");name.type="text";name.id="scheduleName15";name.required=true;name.maxLength=160;name.value=existing?existing.name:"";
+ const dateLabel=document.createElement("label");dateLabel.textContent="Datum (valfritt – tomt betyder varje dag)";dateLabel.htmlFor="scheduleDate15";
+ const date=document.createElement("input");date.type="date";date.id="scheduleDate15";date.value=existing?(existing.date||""):"";
  const timeLabel=document.createElement("label");timeLabel.textContent="Tid (valfritt)";timeLabel.htmlFor="scheduleTime15";
- const time=document.createElement("input");time.type="time";time.id="scheduleTime15";time.value=parts.time;
+ const time=document.createElement("input");time.type="time";time.id="scheduleTime15";time.value=existing?(existing.time||""):"";
  const symbolLabel=document.createElement("label");symbolLabel.textContent="Välj symbol";
  const grid=document.createElement("div");grid.className="visual-picker-grid15";grid.setAttribute("role","group");grid.setAttribute("aria-label","Välj symbol");
  const symbols=[...new Set([selected,...visualIcons15])];
@@ -1938,39 +2074,39 @@ function openScheduleForm15(editIndex=null){
  symbols.forEach((emoji)=>{const b=document.createElement("button");b.type="button";b.textContent=emoji;b.dataset.emoji=emoji;b.setAttribute("aria-label","Välj symbol "+emoji);b.onclick=()=>setSelected(emoji);grid.appendChild(b);symbolButtons.push(b);});setSelected(selected);
  const error=document.createElement("p");error.className="visual-form-error15";error.setAttribute("role","alert");
  const actions=document.createElement("div");actions.className="visual-form-actions15";
- const save=document.createElement("button");save.type="submit";save.textContent="💜 Spara aktivitet";
+ const saveBtn=document.createElement("button");saveBtn.type="submit";saveBtn.textContent="💜 Spara aktivitet";
  const cancel=document.createElement("button");cancel.type="button";cancel.textContent="Avbryt";
  const previousFocus=document.activeElement;
  const close=()=>{document.removeEventListener("keydown",onKey);overlay.remove();if(previousFocus&&previousFocus.isConnected)previousFocus.focus();};
  const onKey=e=>{if(e.key==="Escape"){e.preventDefault();close();}else if(e.key==="Tab"){const items=[...panel.querySelectorAll('input,button')];const first=items[0],last=items[items.length-1];if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}};
- cancel.onclick=close;actions.append(save,cancel);
- form.append(nameLabel,name,timeLabel,time,symbolLabel,grid,error,actions);panel.append(heading,form);overlay.appendChild(panel);document.body.appendChild(overlay);document.addEventListener("keydown",onKey);name.focus();
+ cancel.onclick=close;actions.append(saveBtn,cancel);
+ form.append(nameLabel,name,dateLabel,date,timeLabel,time,symbolLabel,grid,error,actions);panel.append(heading,form);overlay.appendChild(panel);document.body.appendChild(overlay);document.addEventListener("keydown",onKey);name.focus();
  form.addEventListener("submit",e=>{
   e.preventDefault();const n=name.value.trim();if(!n){error.textContent="Skriv aktivitetens namn.";name.focus();return;}
-  const t=time.value;const value=(t?t+" – ":"")+n;
-  if(existing!==null){scheduleActivities[editIndex]=value;if(value!==existing){visualDone15[value]=!!visualDone15[existing];delete visualDone15[existing];delete visualIconsSaved15[existing];}}
-  else{scheduleActivities.push(value);}
-  visualIconsSaved15[value]=selected;
-  saveScheduleMetadata15();saveScheduleMetadata15();saveSchedule15();renderVisualSchedule15();close();
+  if(existing){existing.name=n;existing.date=date.value||"";existing.time=time.value||"";existing.icon=selected;}
+  else{scheduleEntries15().push({id:"s-"+Date.now()+"-"+Math.random().toString(36).slice(2),name:n,date:date.value||"",time:time.value||"",icon:selected,doneDates:[]});}
+  if(!saveSchedule15()){error.textContent="Det gick inte att spara. Försök igen.";return;}
+  close();
  });
 }
 scheduleButton.addEventListener("click",()=>openScheduleForm15());
 renderVisualSchedule15();
-    // Visa sparade aktiviteter på den personliga startsidan
+// Visa dagens schema på den personliga startsidan
 function updateHomeSchedule() {
   const container = document.getElementById("homeScheduleContent");
-      if (!container) return;
+  if (!container) return;
   container.replaceChildren();
-
-  if (!scheduleAccount15) { container.textContent = "Logga in för att se ditt dagsschema."; return; }
-  if (scheduleActivities.length === 0) {
-    container.textContent = "Inga aktiviteter i schemat ännu.";
+  if (!activeUserId) { container.textContent = "Logga in för att se ditt dagsschema."; return; }
+  const today = dateKey();
+  const todays = scheduleForDate15(today);
+  if (todays.length === 0) {
+    container.textContent = "Inga aktiviteter i schemat idag.";
     return;
   }
-
-  scheduleActivities.forEach(activityName => {
+  todays.forEach(entry => {
     const row = document.createElement("p");
-    row.textContent = activityName;
+    const done = Array.isArray(entry.doneDates) && entry.doneDates.includes(today);
+    row.textContent = (done ? "✅ " : (entry.icon || "🌷") + " ") + (entry.time ? entry.time + " – " : "") + entry.name;
     container.appendChild(row);
   });
 }
@@ -2009,6 +2145,12 @@ function updateHomeReminders() {
     task.remind &&
     (!task.date || dueOn(task, today))
   );
+  scheduleForDate15(today).forEach(entry => {
+    if (entry.time && !(Array.isArray(entry.doneDates) && entry.doneDates.includes(today))) {
+      reminders.push({ name: entry.name, remind: entry.time });
+    }
+  });
+  reminders.sort((a, b) => a.remind.localeCompare(b.remind));
 
   if (reminders.length === 0) {
     container.textContent = "Inga påminnelser för idag.";
@@ -2809,6 +2951,100 @@ $('diaryLockNow15').onclick=()=>{if(!pin){status('Aktivera PIN om du vill kunna 
 $('diaryExport15').onclick=async()=>{sync();if(locked)return;const pass=prompt('Välj ett SEPARAT lösenord för säkerhetskopian (minst 10 tecken). Det behövs för återställning.');if(pass===null)return;if(pass.length<10){status('Lösenordet måste ha minst 10 tecken.');return;}try{const payload={app:'Fokuskompisen-diary15',version:1,encrypted:await encrypt(items,pass)};const url=URL.createObjectURL(new Blob([JSON.stringify(payload)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='Fokuskompisen_dagbok_krypterad.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status('Säkerhetskopian är förberedd. Kontrollera att filen sparats.');}catch(e){status('Kunde inte skapa säkerhetskopia.');}};
 $('diaryImport15').onchange=async e=>{sync();const file=e.target.files[0];if(!file||locked)return;try{if(file.size>4000000)throw Error('Filen är för stor.');const data=JSON.parse(await file.text());if(data.app!=='Fokuskompisen-diary15'||!data.encrypted)throw Error('Fel filformat.');const pass=prompt('Ange säkerhetskopians lösenord:');if(pass===null)return;const incoming=await decrypt(data.encrypted,pass);if(!Array.isArray(incoming)||incoming.length>5000||valid(incoming).length!==incoming.length)throw Error('Ogiltigt innehåll.');if(!confirm('Lägg till '+incoming.length+' inlägg? Befintliga inlägg behålls.'))return;const ids=new Set(items.map(x=>x.id));const additions=incoming.filter(x=>!ids.has(x.id));const previous=items;items=[...items,...additions];if(await persist()){draw();status('Importen är klar. '+additions.length+' nya inlägg lades till. Befintliga inlägg behölls.');}else{items=previous;draw();}}catch(err){status('Import misslyckades: '+err.message);}finally{e.target.value='';}};
 newEntry();const page=$('diary15Page');new MutationObserver(()=>{if(page.hidden){if(pin){items=[];pin=null;selected=null;locked=true;clearDiaryForm();$('diaryLockStatus15').textContent='';}paintLock();}else{sync();paintLock();draw();}}).observe(page,{attributes:true,attributeFilter:['hidden']});
+})();
+</script>
+<script>
+// Enkelt läge: färre val, större text och knappar, en sak i taget.
+// Läget sparas på enheten och tar inte bort några funktioner.
+(function(){
+ const KEY15="fokuskompisen15simpleMode";
+ const corePages15=new Set(["home","schedule","addTask","tasks","calm14","settings","help"]);
+ const skipped15=new Set();
+ let currentNext15=null;
+ const isSimple15=()=>document.body.classList.contains("simple15");
+ function nextItem15(){
+  const today=dateKey();
+  const entry=scheduleForDate15(today).find(e=>!skipped15.has("s:"+e.id)&&!(Array.isArray(e.doneDates)&&e.doneDates.includes(today)));
+  if(entry)return {kind:"schedule",id:entry.id,label:(entry.icon||"🌷")+" "+(entry.time?entry.time+" – ":"")+entry.name};
+  const task=state.tasks.find(t=>!t.done&&!skipped15.has("t:"+t.id)&&(dueOn(t,today)||(!t.date&&t.priority==="today")));
+  if(task)return {kind:"task",id:String(task.id),label:"✅ "+task.name};
+  return null;
+ }
+ function renderNext15(){
+  const panel=document.getElementById("simpleNext15");
+  if(!panel)return;
+  panel.hidden=!isSimple15();
+  if(!isSimple15())return;
+  currentNext15=nextItem15();
+  const name=document.getElementById("simpleNextName15");
+  const doneBtn=document.getElementById("simpleNextDone15");
+  const skipBtn=document.getElementById("simpleNextSkip15");
+  if(currentNext15){
+   name.textContent=currentNext15.label;
+   doneBtn.hidden=false;skipBtn.hidden=false;
+   document.getElementById("simpleNextHint15").textContent="En sak i taget. Du bestämmer takten.";
+  }else{
+   name.textContent="Inget mer just nu. Du kan vila. 💜";
+   doneBtn.hidden=true;skipBtn.hidden=true;
+   document.getElementById("simpleNextHint15").textContent="Vill du lägga till något finns ➕ Lägg till längst ner.";
+  }
+ }
+ function applySimple15(on){
+  document.body.classList.toggle("simple15",on);
+  const checkbox=document.getElementById("simpleMode15");
+  if(checkbox)checkbox.checked=on;
+  document.querySelectorAll("#mainMenu button[data-page]").forEach(button=>{
+   button.hidden=on&&!corePages15.has(button.dataset.page);
+  });
+  document.querySelectorAll("#mainMenu details.menuGroup13").forEach(group=>{
+   const hasCore=[...group.querySelectorAll("button[data-page]")].some(b=>corePages15.has(b.dataset.page));
+   group.hidden=on&&!hasCore;
+   if(on&&hasCore)group.open=true;
+  });
+  const welcome=document.getElementById("welcomeGuideOpen");
+  const deleteAccount=document.getElementById("deleteAccountButton");
+  if(welcome)welcome.hidden=on;
+  if(deleteAccount)deleteAccount.hidden=on;
+  try{localStorage.setItem(KEY15,on?"1":"0");}catch(_){}
+  renderNext15();
+ }
+ const checkbox=document.getElementById("simpleMode15");
+ if(checkbox)checkbox.addEventListener("change",()=>applySimple15(checkbox.checked));
+ document.querySelectorAll("#simpleNav15 button[data-simple-page]").forEach(button=>{
+  button.addEventListener("click",()=>{
+   showPage(button.dataset.simplePage);
+   document.getElementById("mainMenu").hidden=true;
+   window.scrollTo({top:0});
+   renderNext15();
+  });
+ });
+ document.getElementById("simpleNextDone15").addEventListener("click",()=>{
+  if(!currentNext15)return;
+  const today=dateKey();
+  if(currentNext15.kind==="schedule"){
+   const entry=scheduleEntries15().find(e=>e.id===currentNext15.id);
+   if(entry){if(!Array.isArray(entry.doneDates))entry.doneDates=[];entry.doneDates=[...new Set([...entry.doneDates,today])].slice(-60);}
+  }else{
+   const task=state.tasks.find(t=>String(t.id)===currentNext15.id);
+   if(task){task.done=true;task.completedOn09=today;}
+  }
+  save();render();renderVisualSchedule15();updateHomeSchedule();renderNext15();
+ });
+ document.getElementById("simpleNextSkip15").addEventListener("click",()=>{
+  if(!currentNext15)return;
+  skipped15.add((currentNext15.kind==="schedule"?"s:":"t:")+currentNext15.id);
+  renderNext15();
+ });
+ // Håll Nästa sak aktuell när schemat eller uppgifterna ändras.
+ const observer=new MutationObserver(()=>{if(isSimple15())renderNext15();});
+ ["homeScheduleContent","homeTasksContent"].forEach(id=>{
+  const el=document.getElementById(id);
+  if(el)observer.observe(el,{childList:true,subtree:true});
+ });
+ setInterval(()=>{if(isSimple15())renderNext15();},60000);
+ let startOn=false;
+ try{startOn=localStorage.getItem(KEY15)==="1";}catch(_){}
+ applySimple15(startOn);
 })();
 </script>
 </body></html>
